@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Network OS | IP Diagnostic Terminal</title>
+    <meta name="description" content="Next-gen IP Address Validation & Subnet Analysis Terminal">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Scanline Overlay -->
+    <div class="scanlines"></div>
+
+    <!-- Background Animation -->
+    <div class="background-animation"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>IP_VAL_&_ANALYSIS</h1>
+            </div>
+            <div class="header-controls">
+                <p class="subtitle">v3.0.1 // CN_ACADEMIC_PROTOCOL</p>
+                <button class="doc-btn" id="docBtn">SYSTEM_DOCUMENTATION</button>
+            </div>
+        </header>
+
+        <!-- Main Card -->
+        <div class="main-card">
+            <div class="input-section">
+                <label for="ipInput">TARGET_ADDRESS_OR_CIDR_MASK</label>
+                <div class="input-wrapper">
+                    <input type="text" id="ipInput" placeholder="0.0.0.0/0" autocomplete="off">
+                    <button class="clear-btn" id="clearBtn" aria-label="Clear input">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <button class="validate-btn" id="validateBtn">
+                    <span>Initiate_Diagnostic_Sequence</span>
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection">
+                <div class="result-header">
+                    <h2>ANALYTIC_READOUT</h2>
+                    <button class="copy-btn" id="copyBtn" aria-label="Copy results">
+                        Copy_Log
+                    </button>
+                </div>
+
+                <div class="result-grid" id="resultGrid">
+                    <!-- Results will be dynamically inserted here -->
+                </div>
+
+                <!-- NEW: Logic Visualizer Terminal -->
+                <div class="logic-visualizer" id="logicVisualizer">
+                    <div class="visualizer-header">
+                        <span class="pulse-dot"></span>
+                        <span class="header-text">ALGORITHM_EXECUTION_TRACE</span>
+                    </div>
+                    <div class="visualizer-content" id="visualizerContent">
+                        <div class="log-entry info">System initialized... waiting for input</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div class="history-section" id="historySection">
+            <div class="history-header">
+                <h2>NODE_HISTORY</h2>
+                <button class="clear-history-btn" id="clearHistoryBtn">WIPE_LOGS</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <p class="empty-state">No active data packets detected.</p>
+            </div>
+        </div>
+
+        <!-- Info Cards -->
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="info-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                        </path>
+                    </svg>
+                </div>
+                <h3>NET_MASK_LOGIC</h3>
+                <p>Advanced VLSM analysis and recursive boundary detection.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M21 2l-2 2m-7.61 7h-3.39a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2v-3.39l7.61-7.61a2 2 0 0 1 2.82 0l1.41 1.41a2 2 0 0 1 0 2.82l-7.61 7.61z">
+                        </path>
+                    </svg>
+                </div>
+                <h3>V6_ENCODING</h3>
+                <p>Hexadecimal expansion/compression with zero-redundancy parsing.</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                </div>
+                <h3>BINARY_XRAY</h3>
+                <p>Bit-level bitstream visualization for raw packet inspection.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>QUANTUM_NET_OS // CORE_SYSTEM_VER_4.0 // [2026_PROJECT_AUTH]</p>
+        </footer>
+    </div>
+
+    <!-- Theme Toggle (Hidden but active for functionality if needed) -->
+    <button id="themeToggle" style="display: none;"></button>
+
+    <!-- Theory Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="theory-modal">
+            <div class="modal-header">
+                <h2>CN_CONCEPT_DOCUMENTATION</h2>
+                <button class="close-modal" id="closeModal">×</button>
+            </div>
+            <div class="modal-body">
+                <section>
+                    <h3>⭐ Introduction</h3>
+                    <p>This project is a diagnostic tool for validating IP addresses and analyzing subnets. It
+                        differentiates between IPv4 and IPv6 protocols and performs bitwise calculations for network
+                        parameters.</p>
+                </section>
+                <section>
+                    <h3>⭐ IPv4 Address Classification</h3>
+                    <div class="class-table">
+                        <div class="table-row head"><span>Class</span><span>Range</span><span>Usage</span></div>
+                        <div class="table-row"><span>Class A</span><span>1 - 126</span><span>Large Networks</span></div>
+                        <div class="table-row"><span>Class B</span><span>128 - 191</span><span>Medium Networks</span>
+                        </div>
+                        <div class="table-row"><span>Class C</span><span>192 - 223</span><span>Small Networks</span>
+                        </div>
+                        <div class="table-row"><span>Class D</span><span>224 - 239</span><span>Multicast</span></div>
+                        <div class="table-row"><span>Class E</span><span>240 - 255</span><span>Experimental</span></div>
+                    </div>
+                </section>
+                <section>
+                    <h3>⭐ Working Principle</h3>
+                    <ul>
+                        <li><strong>Format Checking:</strong> Verifies octet boundaries (0-255 for v4) and hexadecimal
+                            segments (for v6).</li>
+                        <li><strong>CIDR Logic:</strong> Uses prefix bits to mask network/host portions.</li>
+                        <li><strong>Bitwise Op:</strong> Network ID = (IP AND MASK), Broadcast ID = (Network OR NOT
+                            MASK).</li>
+                    </ul>
+                </section>
+                <section>
+                    <h3>⭐ Key Terms</h3>
+                    <p><strong>CIDR:</strong> Classless Inter-Domain Routing replaces classful masks with flexible
+                        prefix lengths.</p>
+                    <p><strong>Subnet Mask:</strong> A 32-bit mask that distinguishes the network ID from host ID.</p>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
